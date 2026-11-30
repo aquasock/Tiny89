@@ -838,3 +838,34 @@ Entry 22's next steps stand.
 - User Test: N/A
 
 ---
+
+## 24 COMMIT Unreleased 2026-11-30T16:53:37-07:00
+
+#### Coming From:
+
+Unreleased e8c31a0
+
+#### Purpose:
+
+Move the RISC-V toolchain path out of `/home/vash` into the shared `Tang-Build/toolchain`, at the operator's direction that nothing TinyTang builds from a home directory.
+
+#### Outcome:
+
+Tiny89's last toolchain path outside the synced tree is gone, and it was the last of the eight sibling repositories to hold one. `firmware/apps/tiemu_smoke/Makefile` gains `TANG_TOOLS ?= $(abspath $(ROOT)/../Tang-Build/toolchain)` and takes `RISCV_BIN` from it instead of `/home/vash/tools/xpack-riscv-none-elf-gcc-15.2.0-1/bin`; `ROOT` was already the repository root, so the change is two lines and needs no new depth arithmetic. `tools/probe-rv32.sh` already computed `repo_root` with `git rev-parse --show-toplevel` and now takes the same toolchain from `RISCV_TOOLCHAIN_BIN`, else `TANG_TOOLS`, else `${repo_root}/../Tang-Build/toolchain`. Both were verified by resolution rather than by inspection: `make -n` on the smoke app now emits the shared xpack `riscv-none-elf-gcc` as the compiler, and the probe's expression was evaluated to a directory that holds that binary. The working tree carries unrelated in-progress work — `main.c`, `t89_file.c`, `t89_proto.c`, their headers and `web/t89_web.c`, plus tracked harness state under `.codewhale/` — and none of it was staged or committed, so this cycle's commit contains only the two path changes and this entry. `.ai/core.md` was not changed. The core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff, confirmed `.ai/core.md` unchanged and that no settled log entry was altered, checked this entry's six sections and their canonical order, prose in Outcome and Next Steps, allowed Status values, and that the log holds 24 of the 100 entries the ring buffer allows.
+
+#### Next Steps:
+
+With this change every repository under `/run/media/vash/GIT` that builds for the board resolves its toolchains inside the synced tree, so the originals under `/home/vash` — `tools`, `oss-cad-suite`, `.cache/tangcore-dev` and `.cache/tang-phosphor-dev` — can now be deleted, which is what completes the operator's direction; `/home/vash/tools` and `/home/vash/oss-cad-suite` were copied and verified per directory, `.cache/tangcore-dev` was copied and verified file by file, and `.cache/tang-phosphor-dev`'s QEMU tree still wants a rebuild or prefix rewrite rather than a bare move. The in-progress source work in this tree is untouched and remains the operator's to continue.
+
+#### Files Modified:
+
+- firmware/apps/tiemu_smoke/Makefile
+- tools/probe-rv32.sh
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---

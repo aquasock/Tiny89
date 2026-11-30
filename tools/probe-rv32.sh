@@ -6,7 +6,7 @@ set -euo pipefail
 repo_root="$(git rev-parse --show-toplevel)"
 tiemu_root="${TIEMU_ROOT:-${repo_root}/third_party/tiemu}"
 output_root="${repo_root}/build/rv32-probe"
-toolchain_bin="${RISCV_TOOLCHAIN_BIN:-/home/vash/tools/xpack-riscv-none-elf-gcc-15.2.0-1/bin}"
+toolchain_bin="${RISCV_TOOLCHAIN_BIN:-${TANG_TOOLS:-${repo_root}/../Tang-Build/toolchain}/xpack-riscv-none-elf-gcc-15.2.0-1/bin}"
 cc="${toolchain_bin}/riscv-none-elf-gcc"
 size_tool="${toolchain_bin}/riscv-none-elf-size"
 uae_root="${tiemu_root}/tiemu/trunk/src/core/uae"

@@ -31,7 +31,9 @@ endif
 TIEMU_ROOT ?= $(ROOT)/third_party/tiemu
 TIEMU_SRC  := $(TIEMU_ROOT)/tiemu/trunk/src
 UAE        := $(TIEMU_SRC)/core/uae
-RISCV_BIN  ?= /home/vash/tools/xpack-riscv-none-elf-gcc-15.2.0-1/bin
+# Toolchains live in the shared Tang-Build checkout beside this repository.
+TANG_TOOLS ?= $(abspath $(ROOT)/../Tang-Build/toolchain)
+RISCV_BIN  ?= $(TANG_TOOLS)/xpack-riscv-none-elf-gcc-15.2.0-1/bin
 CROSS      := $(RISCV_BIN)/riscv-none-elf-
 CC         := $(CROSS)gcc
 SIZE       := $(CROSS)size
