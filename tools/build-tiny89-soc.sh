@@ -45,10 +45,11 @@ case "${TINY89_SOC_DIAG:-0}" in
     *) echo "TINY89_SOC_DIAG must be 0, 1 or 2" >&2; exit 2 ;;
 esac
 out="${TINY89_BUILD_DIR:-$default_out}"
-suite="${OSS_CAD_SUITE:-$HOME/oss-cad-suite}"
-nextpnr="${NEXTPNR_HIMBAECHEL:-$HOME/tools/nextpnr-mathieufro/nextpnr-himbaechel}"
+tang_tools=${TANG_TOOLS:-$(cd -- "$(dirname "$root")/Tang-Build/toolchain" 2>/dev/null && pwd)}
+suite="${OSS_CAD_SUITE:-$tang_tools/oss-cad-suite}"
+nextpnr="${NEXTPNR_HIMBAECHEL:-$tang_tools/nextpnr-mathieufro/nextpnr-himbaechel}"
 apycula="${APICULA_FORK:-$(dirname "$root")/apicula-mathieufro}"
-pydeps="${PYDEPS:-$HOME/tools/pydeps}"
+pydeps="${PYDEPS:-$tang_tools/pydeps}"
 device=GW5AST-LV138PG484AC1/I0
 family=GW5AST-138C
 sweep_seeds="${TINY89_SWEEP_SEEDS:-1 2 3 4 5 6 7 8}"

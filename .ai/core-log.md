@@ -869,3 +869,34 @@ With this change every repository under `/run/media/vash/GIT` that builds for th
 - User Test: N/A
 
 ---
+
+## 25 COMMIT Unreleased 2026-11-30T17:05:47-07:00
+
+#### Coming From:
+
+Unreleased 294fd12
+
+#### Purpose:
+
+Repair the toolchain references that entry 24 missed, which named the suite and nextpnr as `$HOME` paths and so broke when `/home/vash` was cleared.
+
+#### Outcome:
+
+Entry 24 searched for `/home/vash` and not for `$HOME`, so `tools/build-tiny89-soc.sh` and `tools/sweep-tiny89-soc.sh` still defaulted `OSS_CAD_SUITE`, `NEXTPNR_HIMBAECHEL` and `PYDEPS` to `/home/vash` paths that the deletion removed, leaving the SoC build and its sweep unable to find a suite or a nextpnr. Both now derive `tang_tools` from the shared `Tang-Build/toolchain` beside the repository and take all three from it, and each was checked by evaluating its derivation to the real directory, which resolves and holds `oss-cad-suite/environment`. The unrelated in-progress work in `main.c`, `t89_file.c`, `t89_proto.c`, their headers and `web/t89_web.c` remains unstaged, so this commit contains only the two path changes and this entry. `.ai/core.md` was not changed. The core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff, confirmed `.ai/core.md` unchanged and that no settled log entry was altered, checked this entry's six sections and their canonical order, prose in Outcome and Next Steps, allowed Status values, and that the log holds 25 of the 100 entries the ring buffer allows.
+
+#### Next Steps:
+
+The in-progress source work in this tree is untouched and remains the operator's to continue. Five repositories in this ecosystem are still broken by the same deletion and await the operator's decision: TinyNES, TinyGBC, TinyGBA, TinySNES and TinyPhosphor.
+
+#### Files Modified:
+
+- tools/build-tiny89-soc.sh
+- tools/sweep-tiny89-soc.sh
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---

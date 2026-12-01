@@ -23,8 +23,9 @@ if [[ ${#seeds[@]} -eq 0 ]]; then
     seeds=($(seq 1 8))
 fi
 src="$root/fpga/tiny89_soc"
-suite="${OSS_CAD_SUITE:-$HOME/oss-cad-suite}"
-nextpnr="${NEXTPNR_HIMBAECHEL:-$HOME/tools/nextpnr-mathieufro/nextpnr-himbaechel}"
+tang_tools=${TANG_TOOLS:-$(cd -- "$(dirname "$root")/Tang-Build/toolchain" 2>/dev/null && pwd)}
+suite="${OSS_CAD_SUITE:-$tang_tools/oss-cad-suite}"
+nextpnr="${NEXTPNR_HIMBAECHEL:-$tang_tools/nextpnr-mathieufro/nextpnr-himbaechel}"
 out="${TINY89_SWEEP_DIR:-$root/build/sweep}"
 jobs="${SWEEP_JOBS:-1}"
 
@@ -32,7 +33,7 @@ jobs="${SWEEP_JOBS:-1}"
 # shellcheck disable=SC1090
 source "$suite/environment"
 export PYTHONHOME="$suite"
-export PYTHONPATH="${APICULA_FORK:-$(dirname "$root")/apicula-mathieufro}:${PYDEPS:-$HOME/tools/pydeps}:${PYTHONPATH:-}"
+export PYTHONPATH="${APICULA_FORK:-$(dirname "$root")/apicula-mathieufro}:${PYDEPS:-$tang_tools/pydeps}:${PYTHONPATH:-}"
 export NPNR_GOWIN_CLK_FIRST="${NPNR_GOWIN_CLK_FIRST:-bus_clk}"
 mkdir -p "$out"
 
